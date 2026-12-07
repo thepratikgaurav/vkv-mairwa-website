@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://thepratikgaurav.github.io/vkv-mairwa-website/sitemap.xml
