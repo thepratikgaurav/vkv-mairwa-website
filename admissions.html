@@ -13,6 +13,7 @@
   <link rel="icon" href="assets/logo.jpeg" type="image/jpeg">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/main.js" defer></script>
+  <script src="js/admissions.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -107,8 +108,8 @@
       <div class="container inquiry-layout">
         <div class="inquiry-copy">
           <p class="eyebrow"><span></span> Admission inquiry</p>
-          <h2 class="section-title" id="inquiry-title">Tell us a little<br>about your family.</h2>
-          <p>Share a few details and our admissions team will be in touch to help with your next steps.</p>
+          <h2 class="section-title" id="inquiry-title">Online Admission<br><em>Enquiry Form.</em></h2>
+          <p>Share your child’s details and our Admission Desk will contact you shortly to help with the next steps.</p>
           <div class="inquiry-email">
             <span class="inquiry-email-label">Prefer email?</span>
             <a href="mailto:info.vkvmairwa@gmail.com">info.vkvmairwa@gmail.com</a>
@@ -123,17 +124,21 @@
             <p class="after-hours-note">After office hours (after 2:00 PM) or on Sundays, please message us on <a href="https://wa.me/917061005549" target="_blank" rel="noopener noreferrer">WhatsApp (+91 7061005549)</a> for quick assistance—we will respond at the earliest.</p>
           </div>
         </div>
-        <form class="inquiry-form" action="https://formspree.io/f/mrpkgojy" method="POST">
-          <input type="hidden" name="_subject" value="New admission inquiry - Vivekanand Kendriya Vidyalaya">
+        <form class="inquiry-form" id="admissionEnquiryForm" action="https://api.web3forms.com/submit" method="POST">
+          <input type="hidden" name="access_key" value="257e55ca-9e19-4dfc-83c6-1a67165d9225">
+          <input type="hidden" name="subject" value="New Admission Enquiry - Vivekanand Kendriya Vidyalaya">
+          <p class="form-feedback" data-form-feedback hidden role="status" aria-live="polite" tabindex="-1"></p>
           <div class="form-field">
-            <label for="student-name">Student name</label>
-            <input id="student-name" name="student_name" type="text" required>
+            <label for="student-name">Student's Full Name</label>
+            <input id="student-name" name="student_name" type="text" autocomplete="off" required>
           </div>
           <div class="form-field">
-            <label for="class-applying-for">Class applying for</label>
-            <select id="class-applying-for" name="class_applying_for" required>
-              <option value="" selected disabled>Choose a class</option>
-              <option value="Pre-Primary">Pre-Primary</option>
+            <label for="class-applying-for">Class Applying For</label>
+            <select id="class-applying-for" name="class_applying" required>
+              <option value="" selected disabled>Select Class</option>
+              <option value="Nursery">Nursery</option>
+              <option value="LKG">LKG</option>
+              <option value="UKG">UKG</option>
               <option value="Class 1">Class 1</option>
               <option value="Class 2">Class 2</option>
               <option value="Class 3">Class 3</option>
@@ -145,20 +150,42 @@
             </select>
           </div>
           <div class="form-field">
-            <label for="parent-name">Parent name</label>
+            <label for="academic-session">Academic Session</label>
+            <select id="academic-session" name="academic_session">
+              <option value="" selected>Select Session</option>
+              <option value="2027-28">2027-28</option>
+              <option value="2026-27">2026-27</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="parent-name">Parent / Guardian Name</label>
             <input id="parent-name" name="parent_name" type="text" autocomplete="name" required>
           </div>
           <div class="form-field">
-            <label for="phone-number">Phone number</label>
-            <input id="phone-number" name="phone_number" type="tel" autocomplete="tel" inputmode="tel" pattern="(?:\+|\(|\)|\.|-|\s|\d){7,20}" title="Enter a phone number using 7 to 20 digits, spaces, or + ( ) . -" required>
+            <label for="mobile-number">Mobile / WhatsApp Number</label>
+            <input id="mobile-number" name="mobile_number" type="tel" autocomplete="tel" inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" title="Please enter a valid 10-digit Indian mobile number" required>
+          </div>
+          <div class="form-field">
+            <label for="village-locality">Village / Locality</label>
+            <input id="village-locality" name="village_locality" type="text" autocomplete="address-level2" required>
+          </div>
+          <div class="form-field">
+            <label for="transport-required">Transport Required?</label>
+            <select id="transport-required" name="transport_required">
+              <option value="" selected>Select Yes or No</option>
+              <option value="Yes">Yes</option>
+              <option value="No">No</option>
+            </select>
           </div>
           <div class="form-field form-field-full">
-            <label for="inquiry-message">Message</label>
-            <textarea id="inquiry-message" name="message" rows="5" maxlength="1500" required></textarea>
+            <label for="inquiry-message">Message or Questions (Optional)</label>
+            <textarea id="inquiry-message" name="message" rows="3"></textarea>
           </div>
           <div class="form-submit form-field-full">
-            <p>Your inquiry will be sent securely to our admissions team.</p>
-            <button class="button button-navy" type="submit">Send inquiry <span aria-hidden="true">→</span></button>
+            <div class="form-actions">
+              <button class="button button-navy" type="submit">Submit Enquiry <span aria-hidden="true">→</span></button>
+              <button class="button button-whatsapp" type="button" data-whatsapp-enquiry>Send Enquiry via WhatsApp</button>
+            </div>
           </div>
         </form>
       </div>

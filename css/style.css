@@ -377,12 +377,20 @@ button { font: inherit; }
 .form-field-full { grid-column: 1 / -1; }
 .form-field label { color: var(--navy); font-size: 10px; font-weight: 700; }
 .form-field input, .form-field select, .form-field textarea { width: 100%; min-height: 45px; padding: 10px 12px; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 0; font: inherit; font-size: 12px; }
-.form-field textarea { min-height: 122px; resize: vertical; }
+.form-field textarea { min-height: 92px; resize: vertical; }
 .form-field input::placeholder, .form-field textarea::placeholder { color: #64748B; }
 .form-field input:focus-visible, .form-field select:focus-visible, .form-field textarea:focus-visible { outline: 2px solid var(--brand-rust); outline-offset: 2px; border-color: var(--brand-rust); }
-.form-submit { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
-.form-submit p { max-width: 230px; margin: 0; color: var(--muted); font-size: 10px; line-height: 1.7; }
+.form-submit { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+.form-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .form-submit .button { border: 0; cursor: pointer; }
+.form-submit .button:disabled { cursor: wait; opacity: .7; }
+.button-whatsapp { color: var(--navy); background: rgba(232,141,20,.14); }
+.form-submit .button-whatsapp { border: 1px solid var(--brand-secondary); }
+.button-whatsapp:hover { background: rgba(232,141,20,.25); }
+.form-feedback { grid-column: 1 / -1; margin: 0; padding: 13px 15px; font-size: 12px; line-height: 1.65; }
+.form-feedback.is-success { color: #155D39; background: #E8F5EC; border-left: 3px solid var(--brand-primary); }
+.form-feedback.is-error { color: #8F241B; background: #FFF0EE; border-left: 3px solid var(--brand-rust); }
+.floating-action-stack.is-hidden { visibility: hidden; opacity: 0; pointer-events: none; }
 
 .school-profile-section { background: var(--section-light); }
 .school-profile-section .section-title { margin-bottom: 28px; font-size: clamp(32px, 4vw, 46px); }
@@ -498,6 +506,8 @@ button { font: inherit; }
   .inquiry-form { grid-template-columns: 1fr; gap: 16px; padding: 21px 17px; }
   .form-field-full { grid-column: auto; }
   .form-submit { align-items: flex-start; flex-direction: column; }
+  .form-actions { width: 100%; flex-direction: column; }
+  .form-actions .button { width: 100%; }
   .school-facts { grid-template-columns: 1fr; }
   .director-message-card { grid-template-columns: 1fr; gap: 23px; padding: 18px; }
   .director-photo { max-width: 280px; }
