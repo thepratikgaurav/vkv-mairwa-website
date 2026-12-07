@@ -145,6 +145,19 @@ button { font: inherit; }
 .admissions-steps h3 { margin: 14px 0 7px; color: white; font-family: var(--serif); font-size: 21px; font-weight: 500; }
 .admissions-steps p { max-width: 280px; margin: 0; color: rgba(255,255,255,.65); font-size: 11px; line-height: 1.8; }
 
+.admissions-faq { background: var(--cream); }
+.admissions-faq-layout { display: grid; grid-template-columns: .8fr 1.2fr; gap: 74px; }
+.admissions-faq-heading .eyebrow { margin-bottom: 15px; }
+.admissions-faq-heading .section-title { font-size: clamp(36px, 4.2vw, 49px); }
+.admissions-faq-heading > p:not(.eyebrow) { max-width: 330px; margin: 17px 0 13px; color: var(--muted); font-size: 12px; line-height: 1.8; }
+.admissions-faq-list { border-top: 1px solid var(--line); }
+.admissions-faq-item { border-bottom: 1px solid var(--line); }
+.admissions-faq-item summary { position: relative; padding: 19px 36px 19px 0; color: var(--navy); font-family: var(--serif); font-size: 16px; font-weight: 600; line-height: 1.5; list-style: none; cursor: pointer; }
+.admissions-faq-item summary::-webkit-details-marker { display: none; }
+.admissions-faq-item summary::after { position: absolute; top: 17px; right: 3px; color: var(--brand-secondary); content: '+'; font-family: var(--sans); font-size: 22px; font-weight: 400; }
+.admissions-faq-item[open] summary::after { content: '−'; }
+.admissions-faq-item p { max-width: 590px; margin: -4px 36px 19px 0; color: var(--muted); font-size: 12px; line-height: 1.85; }
+
 .closing-cta { padding-block: 41px; background: var(--gold-light); }
 .closing-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .closing-star { color: var(--brand-rust); font-size: 37px; }
@@ -451,6 +464,7 @@ button { font: inherit; }
 @media (max-width: 800px) {
   .page-hero { padding-block: 74px 79px; }
   .inquiry-layout { grid-template-columns: 1fr; gap: 31px; }
+  .admissions-faq-layout { grid-template-columns: 1fr; gap: 32px; }
   .inquiry-copy > p:not(.eyebrow) { max-width: 480px; }
   .inquiry-email { max-width: 360px; }
   .admissions-note-inner { align-items: flex-start; flex-wrap: wrap; }
