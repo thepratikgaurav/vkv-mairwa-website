@@ -1,0 +1,91 @@
+media:
+  - name: uploaded-images
+    label: Uploaded images
+    input: assets/uploads
+    output: /assets/uploads
+    categories: [image]
+  - name: documents
+    label: PDF documents
+    input: assets/docs
+    output: /assets/docs
+    extensions: [pdf]
+  - name: existing-assets
+    label: Existing site images
+    input: assets
+    output: /assets
+    categories: [image]
+
+content:
+  - name: notices
+    label: Notices
+    type: file
+    path: data/notices.json
+    format: json
+    list: true
+    fields:
+      - name: title
+        type: string
+        required: true
+      - name: date
+        type: date
+        required: true
+      - name: category
+        type: select
+        options:
+          values:
+            - General
+            - Admissions
+            - "Exam & Academic"
+            - Holiday
+            - Events
+      - name: summary
+        type: text
+      - name: pdfUrl
+        type: file
+        options:
+          media: documents
+
+  - name: gallery
+    label: Gallery
+    type: file
+    path: data/gallery.json
+    format: json
+    list: true
+    fields:
+      - name: imageUrl
+        type: image
+        required: true
+        options:
+          media: uploaded-images
+      - name: title
+        type: string
+        required: true
+      - name: category
+        type: select
+        required: true
+        options:
+          values:
+            - value: campus
+              label: Campus & Classrooms
+            - value: educational-tours
+              label: Educational Tours
+            - value: patna-tour
+              label: "Educational Tours: Patna (Feb 2026)"
+            - value: kushinagar-tour
+              label: "Educational Tours: Kushinagar & Ramkola (Oct 2024)"
+            - value: nalanda-rajgir-tour
+              label: "Educational Tours: Nalanda & Rajgir (Sept 2023)"
+            - value: events
+              label: Events & Activities
+            - value: annual-celebration
+              label: "Events & Activities: Annual Celebration 2025"
+            - value: sports
+              label: Sports & Celebrations
+      - name: eventDate
+        type: string
+      - name: caption
+        type: text
+
+settings:
+  content:
+    merge: true
