@@ -2,6 +2,16 @@ const menuToggle = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('#primary-navigation');
 const currentYear = document.querySelector('#current-year');
 
+document.querySelectorAll('img.fade-in-image').forEach((image) => {
+  const revealImage = () => image.classList.add('is-loaded');
+  if (image.complete) {
+    revealImage();
+  } else {
+    image.addEventListener('load', revealImage, { once: true });
+    image.addEventListener('error', revealImage, { once: true });
+  }
+});
+
 if (currentYear) {
   currentYear.textContent = String(new Date().getFullYear());
 }

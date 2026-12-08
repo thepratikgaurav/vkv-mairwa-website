@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#134E4A">
+  <link rel="manifest" href="manifest.json">
   <meta name="description" content="Admissions at Vivekanand Kendriya Vidyalaya, Mairwa Dham, Siwan, Bihar: discover classes, the admission process, and how to get in touch.">
   <title>Admissions | Vivekanand Kendriya Vidyalaya, Mairwa Dham, Siwan, Bihar</title>
   <meta property="og:title" content="Admissions | Vivekanand Kendriya Vidyalaya, Mairwa Dham, Siwan, Bihar">
@@ -20,7 +21,7 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="index.html#home" aria-label="Vivekanand Kendriya Vidyalaya home">
-        <span class="brand-mark" aria-hidden="true"><img class="brand-logo" src="assets/logo.jpeg" alt=""></span>
+        <span class="brand-mark" aria-hidden="true"><img class="brand-logo" src="assets/logo.jpeg" alt="" loading="lazy" decoding="async"></span>
         <span class="brand-name"><span class="brand-primary">VIVEKANAND</span><span class="brand-secondary">KENDRIYA VIDYALAYA</span><span class="brand-motto">Quest for Excellence</span></span>
       </a>
 
@@ -104,11 +105,39 @@
       </div>
     </section>
 
-    <section class="inquiry-section section-pad" aria-labelledby="inquiry-title">
+    <section class="admission-calculator-section section-pad" aria-labelledby="age-calculator-title">
+      <div class="container">
+        <div class="admission-calculator">
+          <div class="calculator-heading">
+            <p class="eyebrow"><span></span> Plan your application</p>
+            <h2 class="section-title" id="age-calculator-title">Admission Age &amp; Class<br><em>Eligibility Calculator.</em></h2>
+            <p>Check your child’s age on 31 March of the selected academic session and see the recommended class.</p>
+          </div>
+          <form class="calculator-form" id="admissionAgeCalculator">
+            <div class="form-field">
+              <label for="childDob">Child’s Date of Birth</label>
+              <input type="date" id="childDob" required>
+            </div>
+            <div class="form-field">
+              <label for="calcSession">Academic Session</label>
+              <select id="calcSession" required>
+                <option value="2027-28" selected>2027-28</option>
+                <option value="2026-27">2026-27</option>
+              </select>
+            </div>
+            <button class="button button-navy calculator-submit" type="submit">Check Eligible Class <span aria-hidden="true">→</span></button>
+          </form>
+          <div class="calculator-result" id="calculatorResult" hidden aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="inquiry-section section-pad" aria-labelledby="inquiry-title" id="admission-enquiry">
       <div class="container inquiry-layout">
         <div class="inquiry-copy">
           <p class="eyebrow"><span></span> Admission inquiry</p>
           <h2 class="section-title" id="inquiry-title">Online Admission<br><em>Enquiry Form.</em></h2>
+          <a class="button button-prospectus inquiry-prospectus" href="assets/docs/vkv-prospectus.pdf" download>Download School Prospectus (PDF)</a>
           <p>Share your child’s details and our Admission Desk will contact you shortly to help with the next steps.</p>
           <div class="inquiry-email">
             <span class="inquiry-email-label">Prefer email?</span>
@@ -221,7 +250,7 @@
     <div class="container footer-main">
       <div class="footer-about">
         <a class="brand brand-footer" href="index.html#home">
-          <span class="brand-mark" aria-hidden="true"><img class="brand-logo" src="assets/logo.jpeg" alt=""></span>
+          <span class="brand-mark" aria-hidden="true"><img class="brand-logo" src="assets/logo.jpeg" alt="" loading="lazy" decoding="async"></span>
           <span class="brand-name"><span class="brand-primary">VIVEKANAND</span><span class="brand-secondary">KENDRIYA VIDYALAYA</span></span>
         </a>
         <p>A warm place to learn, grow, and find your own bright path.</p>

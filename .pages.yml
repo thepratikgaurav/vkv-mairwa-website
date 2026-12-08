@@ -9,6 +9,11 @@ media:
     input: assets/docs
     output: /assets/docs
     extensions: [pdf]
+  - name: school-prospectus
+    label: School prospectus PDF
+    input: assets/docs
+    output: /assets/docs
+    extensions: [pdf]
   - name: existing-assets
     label: Existing site images
     input: assets

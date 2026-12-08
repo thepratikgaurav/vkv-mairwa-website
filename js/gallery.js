@@ -19,6 +19,48 @@ if (galleryGrid && galleryFilters) {
   let lightboxCaption;
   let previousButton;
   let nextButton;
+  const optimizedImageUrls = [];
+  const maxGalleryImageEdge = 1600;
+
+  const optimizeGalleryImage = (image) => {
+    if (image.dataset.optimizationAttempted === 'true') {
+      return;
+    }
+    image.dataset.optimizationAttempted = 'true';
+
+    const largestEdge = Math.max(image.naturalWidth, image.naturalHeight);
+    if (!largestEdge || largestEdge <= maxGalleryImageEdge) {
+      return;
+    }
+
+    const scale = maxGalleryImageEdge / largestEdge;
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.round(image.naturalWidth * scale);
+    canvas.height = Math.round(image.naturalHeight * scale);
+    const context = canvas.getContext('2d');
+    if (!context) {
+      canvas.width = 0;
+      canvas.height = 0;
+      return;
+    }
+
+    context.drawImage(image, 0, 0, canvas.width, canvas.height);
+    canvas.toBlob((blob) => {
+      canvas.width = 0;
+      canvas.height = 0;
+      if (!blob) {
+        return;
+      }
+
+      const optimizedUrl = URL.createObjectURL(blob);
+      optimizedImageUrls.push(optimizedUrl);
+      image.src = optimizedUrl;
+    }, 'image/jpeg', 0.82);
+  };
+
+  window.addEventListener('pagehide', () => {
+    optimizedImageUrls.forEach((url) => URL.revokeObjectURL(url));
+  }, { once: true });
 
   const isGalleryItem = (item) => item
     && typeof item.imageUrl === 'string'
@@ -54,11 +96,6 @@ if (galleryGrid && galleryFilters) {
     const title = document.createElement('strong');
     title.textContent = 'Photo coming soon';
     placeholder.append(title);
-    if (typeof item.caption === 'string' && item.caption) {
-      const path = document.createElement('code');
-      path.textContent = item.caption;
-      placeholder.append(path);
-    }
     return placeholder;
   };
 
@@ -82,17 +119,21 @@ if (galleryGrid && galleryFilters) {
     button.setAttribute('aria-label', `View photo: ${item.title}`);
 
     const image = document.createElement('img');
-    image.src = item.imageUrl;
+    image.className = 'fade-in-image';
     image.alt = caption || item.title;
     image.loading = 'lazy';
+    image.decoding = 'async';
+    image.addEventListener('load', () => {
+      image.classList.add('is-loaded');
+      optimizeGalleryImage(image);
+    });
 
     const placeholder = document.createElement('span');
     placeholder.className = 'gallery-placeholder';
     placeholder.hidden = true;
     placeholder.append('Photo coming soon');
-    const path = document.createElement('small');
-    path.textContent = item.imageUrl;
-    placeholder.append(path);
+    placeholder.setAttribute('role', 'img');
+    placeholder.setAttribute('aria-label', `${item.title} photo unavailable`);
 
     image.addEventListener('error', () => {
       image.hidden = true;
@@ -102,6 +143,7 @@ if (galleryGrid && galleryFilters) {
 
     button.append(image, placeholder);
     card.append(button, createCaption(item));
+    image.src = item.imageUrl;
     return card;
   };
 
@@ -142,6 +184,9 @@ if (galleryGrid && galleryFilters) {
     lightboxImage = document.createElement('img');
     lightboxImage.className = 'lightbox-image';
     lightboxImage.loading = 'lazy';
+    lightboxImage.decoding = 'async';
+    lightboxImage.classList.add('fade-in-image');
+    lightboxImage.addEventListener('load', () => lightboxImage.classList.add('is-loaded'));
     lightboxCaption = document.createElement('figcaption');
     lightboxCaption.className = 'lightbox-caption';
     figure.append(lightboxImage, lightboxCaption);
