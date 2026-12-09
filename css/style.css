@@ -1,5 +1,11 @@
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Noto+Sans+Devanagari:wght@600&family=Open+Sans:wght@400;500;600&family=Poppins:wght@600;700&display=swap');
 
+@font-face {
+  font-family: 'Britannic Bold';
+  src: url('../assets/fonts/britannic-bold.ttf') format('truetype');
+  font-display: swap;
+}
+
 :root {
   color-scheme: light;
   --brand-primary: #134E4A;
@@ -46,7 +52,7 @@ button { font: inherit; }
 .fade-in-image { opacity: 0; transition: opacity .38s ease; }
 .fade-in-image.is-loaded { opacity: 1; }
 .brand-name { display: flex; flex-direction: column; color: var(--navy); font-family: var(--serif); line-height: 1.05; }
-.brand-primary { font-size: 14px; letter-spacing: .025em; }
+.brand-primary { font-family: 'Britannic Bold', 'Impact', 'Arial Black', sans-serif; font-size: 14px; letter-spacing: 0.5px; }
 .brand-secondary { margin-top: 3px; color: var(--navy-soft); font-family: var(--accent-font); font-size: 8px; font-weight: 700; letter-spacing: .15em; }
 .brand-motto { margin-top: 3px; color: var(--brand-rust); font-family: var(--sans); font-size: 8px; font-weight: 600; letter-spacing: .06em; }
 .primary-navigation { display: flex; align-items: center; gap: 34px; }
