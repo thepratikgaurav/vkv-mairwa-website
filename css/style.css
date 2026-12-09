@@ -177,7 +177,7 @@ button { font: inherit; }
 .brand-footer .brand-motto { color: var(--brand-highlight); }
 .footer-about > p { max-width: 230px; margin: 21px 0 13px; color: rgba(255,255,255,.78); font-size: 11px; line-height: 1.8; }
 .footer-about > p.footer-managed, .footer-about > p.footer-profile { max-width: 285px; margin: 8px 0; color: rgba(255,255,255,.84); font-size: 10px; line-height: 1.75; }
-.footer-managed strong { color: var(--brand-highlight); }
+.footer-managed strong, .footer-profile strong { color: var(--brand-highlight); }
 .footer-motto { color: var(--gold-light); font-family: var(--serif); font-size: 13px; }
 .footer-column { display: flex; flex-direction: column; align-items: flex-start; gap: 9px; }
 .footer-column h2 { margin: 0 0 9px; color: white; font-family: var(--accent-font); font-size: 10px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
